@@ -14,6 +14,7 @@ Stick RPG 2 繁中 HD版
 - 繁體中文化與 StickRPG2-HD v1.0.3 HD 貼圖。
 - 所有繁中自製 UI 圖片都已重製為 HD 版本。
 - HD 貼圖與 projector patch 來源：rebane2001/StickRPG2-HD（Unlicense）。原版遊戲權利屬 XGen Studios, Inc.
+- 授權文件：LICENSE、THIRD-PARTY-NOTICES.md、licenses\。
 - 本安裝不包含遊戲本體，必須擁有正版 Steam 版 Stick RPG 2 Director's Cut 才能使用。
 
 存檔與移除

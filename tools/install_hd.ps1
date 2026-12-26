@@ -467,6 +467,10 @@ function Invoke-HDInstall {
                 Copy-Item -LiteralPath $source -Destination (Join-Path $InstallDir $extra) -Force
             }
         }
+        $licensesSource = Join-Path $root 'licenses'
+        if (Test-Path -LiteralPath $licensesSource -PathType Container) {
+            Copy-Item -LiteralPath $licensesSource -Destination (Join-Path $InstallDir 'licenses') -Recurse -Force
+        }
         $launcherSpec = Get-HDLauncherSpec -Mode $mode
         $installedLauncherPath = Join-Path $InstallDir ([string]$launcherSpec.Executable)
         Copy-Item -LiteralPath $installerSource -Destination $installedLauncherPath -Force
