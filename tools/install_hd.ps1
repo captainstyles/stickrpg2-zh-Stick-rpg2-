@@ -316,9 +316,6 @@ function Invoke-HDInstall {
         }
 
         $mode = Resolve-HDLauncherMode -RequestedMode $LauncherMode -NoDialog:$NoDialog
-        if ($mode -eq 'A') {
-            throw 'A 模式尚未實作（Task 4）。'
-        }
 
         $script:BinaryDir = Join-Path ([System.IO.Path]::GetTempPath()) ('StickRPG2_ZH_HD_bin_' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Force -Path $script:BinaryDir | Out-Null
@@ -424,6 +421,36 @@ function Invoke-HDInstall {
             Move-Item -LiteralPath $item.FullName -Destination (Join-Path $mapsDir $item.Name) -Force
         }
 
+        $installerSource = $flashPlayer
+        $installerName = [string]$manifest.launcher.official_exe
+        if ($mode -eq 'A') {
+            if ((Get-FileSha256 $projectorPatch) -ne ([string]$manifest.launcher.projector_patch_sha256).ToLowerInvariant()) {
+                throw 'projector patch 檔案雜湊不符。'
+            }
+            $patchedPlayer = Join-Path $script:BinaryDir 'flashplayer_patched.exe'
+            & $xdelta -d -s $flashPlayer $projectorPatch $patchedPlayer
+            if ($LASTEXITCODE -ne 0) { throw 'xdelta3 套用 projector patch 失敗。' }
+            $shellPath = Join-Path $staging ([string]$manifest.launcher.shell_file)
+            if (-not (Test-Path -LiteralPath $shellPath -PathType Leaf)) {
+                throw '找不到 Zinc Shell Mac.swf，無法建立 Stick RPG 2 HD.exe。'
+            }
+            $patchedBytes = [System.IO.File]::ReadAllBytes($patchedPlayer)
+            $shellBytes = [System.IO.File]::ReadAllBytes($shellPath)
+            $finalize = Get-HDFinalizeBytes -ShellLength $shellBytes.Length
+            $brandedBytes = [byte[]]::new($patchedBytes.Length + $shellBytes.Length + $finalize.Length)
+            [System.Array]::Copy($patchedBytes, 0, $brandedBytes, 0, $patchedBytes.Length)
+            [System.Array]::Copy($shellBytes, 0, $brandedBytes, $patchedBytes.Length, $shellBytes.Length)
+            [System.Array]::Copy($finalize, 0, $brandedBytes, $patchedBytes.Length + $shellBytes.Length, $finalize.Length)
+            $brandedPlayer = Join-Path $script:BinaryDir ([string]$manifest.launcher.branded_exe)
+            [System.IO.File]::WriteAllBytes($brandedPlayer, $brandedBytes)
+            $brandedHash = Get-FileSha256 $brandedPlayer
+            if ($brandedHash -ne ([string]$manifest.launcher.branded_exe_sha256).ToLowerInvariant()) {
+                throw "Stick RPG 2 HD.exe 的 SHA256 不符：$brandedHash"
+            }
+            $installerSource = $brandedPlayer
+            $installerName = [string]$manifest.launcher.branded_exe
+        }
+
         Write-Step '建立繁中 HD 版獨立遊戲資料夾'
         if ($overwrite -and (Test-Path -LiteralPath $InstallDir)) {
             Remove-Item -LiteralPath $InstallDir -Recurse -Force
@@ -441,8 +468,8 @@ function Invoke-HDInstall {
             }
         }
         $launcherSpec = Get-HDLauncherSpec -Mode $mode
-        $officialInstallPath = Join-Path $InstallDir ([string]$launcherSpec.Executable)
-        Copy-Item -LiteralPath $flashPlayer -Destination $officialInstallPath -Force
+        $installedLauncherPath = Join-Path $InstallDir ([string]$launcherSpec.Executable)
+        Copy-Item -LiteralPath $installerSource -Destination $installedLauncherPath -Force
 
         $cmdPath = Join-Path $InstallDir 'Run_StickRPG2_ZH_HD.cmd'
         $cmdText = @'
@@ -481,7 +508,7 @@ if errorlevel 1 pause
                 $shortcut.TargetPath = $cmdPath
                 $shortcut.WorkingDirectory = $InstallDir
                 $shortcut.Description = 'Stick RPG 2 繁中 HD版'
-                $shortcut.IconLocation = "$officialInstallPath,0"
+                $shortcut.IconLocation = "$installedLauncherPath,0"
                 $shortcut.Save()
                 $shortcutCreated = $true
                 Write-Good "已建立桌面捷徑：$shortcutPath"
