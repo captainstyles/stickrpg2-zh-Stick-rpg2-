@@ -1,0 +1,20 @@
+# Game files and generated installations must never be committed.
+/Stick RPG 2 Director's Cut.exe
+/original.exe
+/*.swf
+/*.xml
+/*.xsd
+/*.ini
+/data/
+/maps/
+/runtime/
+/game/
+/StickRPG2_ZH/
+/test-output/
+/install.log
+*.zip
+*.log
+
+# Keep the bundled GPL tool and its source.
+!/tools/xdelta3.exe
+!/vendor/xdelta3-v3.1.0-source.tar.gz

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "release": "0.1.0",
+  "game": {
+    "name": "Stick RPG 2 Director's Cut",
+    "steam_app_id": 307640,
+    "version": "1.0.0.0",
+    "main_exe": "Stick RPG 2 Director's Cut.exe",
+    "main_exe_sha256": "2BDE20D37E45EA5AC1D517D55A89241250718F213F615982171AAD28B9B56A06",
+    "expected_extracted_files_min": 70
+  },
+  "targets": [
+    {
+      "file": "dat.swf",
+      "patch_file": "dat.swf.zhpatch",
+      "base_sha256": "c8d3ddd7cd12075ded341560b96fa1f4865b6133b59246d4eae42df8ac311ec1",
+      "final_sha256": "8b4f3360985e2949a1a9cc3386f8d997036644eae272fddb0abed7d2daa09960",
+      "patch_sha256": "f6bbe02fdb16b5a2e20b74b00f3e8a3cdd1e45042827616e17f2dc8bb1102416",
+      "patch_bytes": 15486950
+    },
+    {
+      "file": "Minigames.swf",
+      "patch_file": "Minigames.swf.zhpatch",
+      "base_sha256": "99a7804a95fe1134d2f119f5e76a31c7f63fcf1184b3ee4b663ee48f9b94ae2f",
+      "final_sha256": "29fcf83d0b8aebb598197f3cc01ddf1cdada5d3598b3421db603a6ad909fb6c7",
+      "patch_sha256": "de1aedc0700aed3a416fe91fdcd8f6b9f137f8638f63cff9d0d62efab4dcdb16",
+      "patch_bytes": 4763129
+    },
+    {
+      "file": "srpg2_data.xml",
+      "patch_file": "srpg2_data.xml.zhpatch",
+      "base_sha256": "d18992893c64e623d918dedde06dc736fc053adb0d284c54a19041af08d12bbb",
+      "final_sha256": "874db86a548282b8f0ac14f57485bb634ddaa2c6fc03a6cd7b3b490c9afb27f5",
+      "patch_sha256": "83b69c9ff364ce1732737dec6ee147ad7c02b12f4100465a28a81c14dbe11774",
+      "patch_bytes": 100678
+    },
+    {
+      "file": "srpg2_achievements.xml",
+      "patch_file": "srpg2_achievements.xml.zhpatch",
+      "base_sha256": "b0a96d406a972cf0d0bbcd3487fc67c5474e01416c611dff92ff33df42360cb1",
+      "final_sha256": "dde496ac83bacd6a6db3feba0a432c45c3476315a88e5c62b7c859805dbb3161",
+      "patch_sha256": "03640e09f5f6f6b7142c976c0da09d3e34c35e3fb390dce384541d7ce9456d6a",
+      "patch_bytes": 1331
+    },
+    {
+      "file": "srpg2_item_data.xml",
+      "patch_file": "srpg2_item_data.xml.zhpatch",
+      "base_sha256": "f7213e28c790493558c992f4d9f850849324c9c691116aa76f75c709b9a8f9e3",
+      "final_sha256": "4322404d22cbf74112a6b8db3dfaabbf5d0047ca8e0a0df1d8df62f599f12586",
+      "patch_sha256": "dec5ef18f21376f17a8c939a1c3cd27d628ef5115ddf331e2f67939c33fc5ff5",
+      "patch_bytes": 8186
+    }
+  ],
+  "tools": {
+    "xdelta3": "xdelta3.exe",
+    "xdelta3_sha256": "6855c01cf4a1662ba421e6f95370cf9afa2b3ab6c148473c63efe60d634dfb9a",
+    "xdelta3_version": "3.1.0",
+    "xdelta3_source": "vendor/xdelta3-v3.1.0-source.tar.gz",
+    "xdelta3_source_sha256": "40188ac0ae07d682b102c665a9c4d37cea414393eeeaf9a1d36209e87722d032"
+  }
+}
