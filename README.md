@@ -4,14 +4,14 @@
 
 本專案與 Release ZIP **不包含遊戲本體、原版 exe、完整 SWF、完整 XML 或 Adobe Flash Player 執行檔**。安裝器會使用你自己 Steam 安裝中的原版遊戲擷取工作資料，套用 `xdelta` patch，並建立一個獨立的繁中版遊戲資料夾；原版 Steam 安裝不會被覆蓋。
 
-> 目前提供兩種版本：**v0.2.0 HD 繁中版**（可調整視窗、預設使用官方 Flash Player；附投影器品牌化選項）與 **v0.1.0 固定視窗標準繁中版**。
+> 目前提供版本：**v0.2.0 HD 繁中版**（可調整視窗、預設使用官方 Flash Player)
 
 ## 版本選擇
 
 | 版本 | Release 資產 | 特色 |
 |---|---|---|
 | **v0.2.0 HD 繁中版** | `StickRPG2-ZH-HD-v0.2.0.zip` | 繁體中文 + StickRPG2-HD v1.0.3 HD 貼圖；視窗可調整大小；啟動器可選 A／B 模式（預設 B）；直接從原版遊戲套用 patch，不需要先安裝 HD mod 或漢化 patch。 |
-| v0.1.0 標準繁中版 | `StickRPG2-ZH-v0.1.0.zip` | 繁體中文化，沿用原版固定視窗；不包含 HD 貼圖。 |
+| 
 
 v0.2.0 Release ZIP 約 155 MB（Windows 顯示約 148 MiB）；v0.1.0 Release ZIP 約 21.7 MB。v0.2.0 的兩個大型 HD patch 只隨 Release ZIP 發佈，不在 git repository；下載時請確認 ZIP 完整。
 
