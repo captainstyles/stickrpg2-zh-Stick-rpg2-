@@ -13,7 +13,7 @@
 | **v0.2.0 HD 繁中版** | `StickRPG2-ZH-HD-v0.2.0.zip` | 繁體中文 + StickRPG2-HD v1.0.3 HD 貼圖；視窗可調整大小；啟動器可選 A／B 模式（預設 B）；直接從原版遊戲套用 patch，不需要先安裝 HD mod 或漢化 patch。 |
 | 
 
-v0.2.0 Release ZIP 約 155 MB（Windows 顯示約 148 MiB）；v0.1.0 Release ZIP 約 21.7 MB。v0.2.0 的兩個大型 HD patch 只隨 Release ZIP 發佈，不在 git repository；下載時請確認 ZIP 完整。
+v0.2.0 Release ZIP 約 155 MB（Windows 顯示約 148 MiB）；v0.2.0 的兩個大型 HD patch 只隨 Release ZIP 發佈，不在 git repository；下載時請確認 ZIP 完整。
 
 ## 需求
 
