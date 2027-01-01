@@ -1,4 +1,4 @@
-# Stick RPG 2 繁體中文化（非官方 patch-only 版）
+# Stick RPG 2 繁體中文化 漢化（非官方 patch-only 版）
 
 這是給 **已購買正版 Steam 版《Stick RPG 2 Director's Cut》** 玩家使用的非官方繁體中文化工具。
 
